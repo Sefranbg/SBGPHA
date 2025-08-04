@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Pré Histoire-Animaux</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 15px 30px;
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2em;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: #1976D2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pré Histoire-Animaux du SEFRAN BOARD GAME</h1>
+  <p>Cliquez sur le bouton "Lancez le Quiz" pour lancer une question au hasard
+    et revenez ensuite sur cette page d'acceuil pour lancer une nouvelle question.
+  </p>
+  <button onclick="lancerQuiz()">Lancer le quiz</button>
+
+  <script>
+    function lancerQuiz() {
+      // Générer un numéro aléatoire entre 1 et 100
+      const questionNum = Math.floor(Math.random() * 100) + 1;
+      // Formater le numéro avec deux chiffres (01, 02, ..., 100)
+      const formattedNum = questionNum.toString().padStart(2, '0');
+      // Rediriger vers le fichier HTML correspondant
+      window.location.href = `html_files/question_${formattedNum}.html`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Question 80 - Quiz du jeu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+    }
+    .question {
+      font-size: 1.2em;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    .reponses label {
+      display: block;
+      margin-bottom: 8px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #resultat {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="question">
+    80. Pour chasser sa proie, le faucon pèlerin peut atteindre quelle vitesse maximale en km/h ?
+  </div>
+
+  <form id="quizForm">
+    <div class="reponses">
+      <label><input type="radio" name="reponse" value="A"> A. 83 km/h.</label>
+      <label><input type="radio" name="reponse" value="B"> B. 102 km/h.</label>
+      <label><input type="radio" name="reponse" value="C"> C. 228 km/h.</label>
+
+    </div>
+    <button type="button" onclick="verifier()">Valider</button>
+  </form>
+
+  <div id="resultat"></div>
+
+  <script>
+    function verifier() {
+      const choix = document.querySelector('input[name="reponse"]:checked');
+      const resultat = document.getElementById("resultat");
+
+      if (!choix) {
+        resultat.innerText = "Veuillez sélectionner une réponse.";
+        resultat.style.color = "orange";
+        return;
+      }
+
+      if (choix.value === "C") {
+        resultat.innerText = "Bonne réponse ! 228 km/h.";
+        resultat.style.color = "green";
+      } else {
+        resultat.innerText = "Mauvaise réponse. La bonne réponse était : C. 228 km/h.";
+        resultat.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>

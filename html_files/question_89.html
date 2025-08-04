@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Question 89 - Quiz du jeu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+    }
+    .question {
+      font-size: 1.2em;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    .reponses label {
+      display: block;
+      margin-bottom: 8px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #resultat {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="question">
+    89. Si la « Cuboméduse » pique un être humain, la mort intervient dans les :
+  </div>
+
+  <form id="quizForm">
+    <div class="reponses">
+      <label><input type="radio" name="reponse" value="A"> A. 30 minutes.</label>
+      <label><input type="radio" name="reponse" value="B"> B. 6 heures.</label>
+      <label><input type="radio" name="reponse" value="C"> C. 24 heures.</label>
+
+    </div>
+    <button type="button" onclick="verifier()">Valider</button>
+  </form>
+
+  <div id="resultat"></div>
+
+  <script>
+    function verifier() {
+      const choix = document.querySelector('input[name="reponse"]:checked');
+      const resultat = document.getElementById("resultat");
+
+      if (!choix) {
+        resultat.innerText = "Veuillez sélectionner une réponse.";
+        resultat.style.color = "orange";
+        return;
+      }
+
+      if (choix.value === "A") {
+        resultat.innerText = "Bonne réponse ! 30 minutes.";
+        resultat.style.color = "green";
+      } else {
+        resultat.innerText = "Mauvaise réponse. La bonne réponse était : A. 30 minutes.";
+        resultat.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>
